@@ -45,6 +45,23 @@ Konten).
   gehören zu deren Datenhaltung; welchen ein Auftrag meint, trägt der Aufruf.
 - Physisches Löschen ist nicht vorgesehen.
 
+**Abgrenzung zum SCIM-2.0-Connector des Kerns:** Der Janssen Server spricht SCIM nativ; Identitäten
+und Gruppen lassen sich über den generischen SCIM-2.0-Connector des Kern-Repos provisionieren.
+Dieser Adapter deckt die Bestandteile ab, die außerhalb des RFC-Kernschemas liegen, und setzt
+diese voraus:
+
+1. **Erweiterungsattribute:** Custom Attributes mit Erweiterungs-Kennzeichen in einer
+   instanzabhängigen Erweiterungs-URI mit Positivliste und Schemaprüfung (LH-FA-11).
+2. **Ziel-seitige Ownership-Kennzeichnung:** das Eigentumsmerkmal zur
+   Fremdübernahme-Verhinderung als Custom Attribute im Ziel (LH-FA-12).
+3. **Dokumentierte Zielsemantik:** PUT-Abweichung (`null` = unverändert, leeres Array = leeren),
+   sequenzielle PATCH-Anwendung, 409/400-Mapping und Scope-Minimalität als geprüfte
+   Zielbindung (LH-FA-10/11, RB-03/04).
+
+Der Adapter provisioniert ausschließlich Objektarten, für die ihn die Zielbindung benennt; die
+Doppelbindung desselben Ziels für dieselbe Objektart mit dem Kern-SCIM-Connector ist
+ausgeschlossen (LH-RB-05).
+
 ## 2. Stakeholder
 
 | Stakeholder                | Erwartung                               |
