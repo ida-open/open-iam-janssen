@@ -1,5 +1,7 @@
 # Open IAM Janssen Adapter
 
+**Sprache:** [English](README.md)
+
 ## Was ist Open IAM Janssen Adapter?
 
 Der Open IAM Janssen Adapter soll eine unabhängig veröffentlichbare
